@@ -35,6 +35,8 @@ It is a good fit for SaaS products, dashboards, marketplaces, AI products, inter
 
 ## Start here
 
+Start with Astro or plain HTML for content and React + Vite for a compatible interactive SPA. Add [Supabase](https://supabase.com/docs) for managed authentication, private storage and Postgres when its policies fit, or Bun/Hono for custom server logic. For real-time work keep the server authoritative and test reconnects. Choose TanStack Start when routes benefit from request-time HTML.
+
 1. Decide whether the product needs SSR, server functions, or only static HTML.
 2. Choose a persistence/backend profile when needed: PostgreSQL for general relational data, Turso for embedded data/sync or databases per tenant, or Convex when reactive shared data and an integrated TypeScript backend suit the application. Include a queue, cache, or search service when the product requirements justify it.
 3. Define domain modules and request schemas before sharing types between packages.
@@ -114,18 +116,18 @@ These APIs require Bun execution. Using Bun to install or build an application d
 
 ## UI and browser state
 
-Use [Impeccable](https://github.com/pbakaus/impeccable) as the default agent design skill for new interfaces and substantial visual work. Anthropic's [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) is the lightweight alternative for small, quick UI changes. Both are installed separately from this stack; use one primary design skill per task and preserve the project's brand and components.
+Use [Impeccable](https://github.com/pbakaus/impeccable) for design and critique, and Modern Web Guidance for browser work. Preserve visual references. Verify the primary journey across realistic states and input devices with the [frontend checks](../skills/modern-typescript-web-stack/references/frontend-quality.md). Resolve reproducible defects and track unrelated findings separately.
 
-Agents find or install relevant companions on demand using the [skill catalog](../skills/modern-typescript-web-stack/references/agent-skills.md). [UI SDK](https://github.com/vercel-labs/ui) is a beta option for custom behavior composition with framework adapters; retain the default primitives unless a concrete need or user choice favors it. Cloudflare's security-audit skill supports focused security guidance and explicitly requested audits.
+Follow the [companion catalog](../skills/modern-typescript-web-stack/references/agent-skills.md). Consult the [UI SDK skill](https://github.com/vercel-labs/ui/tree/main/packages/core/skills/ui-sdk) for new interfaces, custom controls and existing UI SDK projects. Prefer existing or native controls when sufficient. Evaluate beta adapters for concrete value, peer support and client cost before installation.
 
-- Start with [shadcn/ui](https://ui.shadcn.com/) and Tailwind CSS for new React UI without an existing design system. Add the components you need and adapt their source to the product. New shadcn/ui setups default to [Base UI](https://base-ui.com/) primitives, with [Radix](https://www.radix-ui.com/) still supported (`-b radix`); verify the chosen version's primitives and test the resulting UI. Astro pages and Solid UI can use framework-compatible components without adding React for this recommendation.
+- Consider [shadcn/ui](https://ui.shadcn.com/) and Tailwind CSS for React projects that need ready-made components. Add the components you need and adapt their source to the product. New shadcn/ui setups default to [Base UI](https://base-ui.com/) primitives, with [Radix](https://www.radix-ui.com/) still supported (`-b radix`); verify the chosen version's primitives and test the resulting UI. Astro pages and Solid UI can use framework-compatible components without adding React for this recommendation.
 - Use CSS Modules or plain CSS when existing conventions or styling requirements favor them.
 - Use [TanStack Query](https://tanstack.com/query/latest) for remote server state and cache invalidation. Use a small local store such as Zustand only for genuinely client-owned state (for example, a draft or interaction preference).
 - Use TanStack Form or native forms with a Standard Schema validator. A form's server action must validate again; browser validation is an enhancement.
 - Use TanStack Table for behavior and your design system for presentation.
 - Use Lucide for consistent icons. [Motion for React](https://motion.dev/docs/react) (formerly Framer Motion) is recommended for coordinated transitions, layout animation, and gestures. Use CSS for simple transitions, respect reduced motion, and load animation code only on routes that need it.
 
-Use Google's official **[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance)** for current browser-platform patterns. Prefer suitable native HTML/CSS, preserve essential fallbacks, and record browser/device requirements. The [browser platform reference](../skills/modern-typescript-web-stack/references/browser-platform.md) covers forms, text scaling, scheduling, fonts, navigation, and page lifecycle without changing the framework defaults.
+Use Google's official **[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance)** for current browser-platform patterns. Prefer suitable native HTML/CSS, preserve essential fallbacks, and record browser/device requirements. The [frontend and quality reference](../skills/modern-typescript-web-stack/references/frontend-quality.md) covers accessibility, visual fidelity, images, and browser checks without changing the framework defaults.
 
 ## Images and delivery
 
@@ -340,7 +342,7 @@ Set an SLO for the user-visible path, alert on an error-budget burn rate, and pr
 
 ## Testing and delivery
 
-- Run project-wide TypeScript type checking in CI (`bun check --no-script` on compatible projects, or supported `tsc --noEmit` where required, plus framework checks such as `astro check`) even when a faster transpiler builds production bundles.
+- Run project-wide TypeScript type checking in CI (`oxlint --type-aware --type-check` on compatible projects, or supported `tsc --noEmit` where required, plus framework checks such as `astro check`) even when a faster transpiler builds production bundles.
 - Use **Ultracite by default** as the preset and CLI layer over **Oxlint + Oxfmt** (adding `oxlint --type-aware` with `oxlint-tsgolint` or `tsrs` where type-aware lint rules help), or over **Biome** when a single integrated binary fits better. Keep ESLint only for necessary uncovered rules.
 - Vitest for unit and domain tests; Testing Library for behavior-focused component tests; Playwright for browser journeys; Testcontainers for a small set of real PostgreSQL integration tests.
 - Run accessibility checks, production builds, migrations, and a smoke test in CI. Keep contract tests for every external webhook and public API.
@@ -371,15 +373,15 @@ Use Bun workspaces and Turborepo when packages share a build graph. Pin Bun and 
 
 Declare package exports and task dependencies, keeping server-only code out of browser imports. [Cache reproducible tasks](https://turborepo.dev/docs/crafting-your-repository/caching) with their inputs, outputs, and [build-affecting environment values](https://turborepo.dev/docs/crafting-your-repository/using-environment-variables). Keep code generation separate from deploy/migration commands; external mutations and persistent tasks must execute rather than be restored from cache. Exclude secrets/private data from cached artifacts and logs.
 
-Measure checkout, installation, build/test, and cache-transfer time before tuning CI. Use bounded parallelism and reliable affected-task selection in the existing build graph; runner upgrades and clone changes should address a measured cost. See the [CI guidance](../skills/modern-typescript-web-stack/references/tooling.md#build-and-ci-performance) for cache correctness, Git history, test isolation, and optional hooks.
+Measure checkout, installation, build/test, and cache-transfer time before tuning CI. Use bounded parallelism and reliable affected-task selection in the existing build graph; runner upgrades and clone changes should address a measured cost. See the [gotchas reference](../skills/modern-typescript-web-stack/references/gotchas.md#tooling--supply-chain) for supply-chain and checker basics.
 
 For Effect services, test expected-error mapping, cancellation, resource cleanup, concurrency limits, and retry deadlines with replaceable provider services. For a Turso deployment, run database integration tests against the selected engine and access mode, including synchronization conflicts, contention, restarts, and backup restoration.
 
 ### TypeScript checking and faster feedback
 
-For new compatible projects, prefer built-in **[Bun type checking](https://bun.com/docs/runtime/check)** with a pinned supporting release, using a script such as `bun check --no-script -p tsconfig.json`. Match its bundled TypeScript baseline to the framework, configuration, and editor, and use `-b` where all referenced projects need checking. The `--no-script` flag prevents a package's `check` script from shadowing the checker.
+Prefer `oxlint --type-aware --type-check` with compatible `oxlint-tsgolint` when diagnostics and project coverage match. An alternative is **[Bun type checking](https://bun.com/docs/runtime/check)** with a pinned supporting release, using a script such as `bun check --no-script -p tsconfig.json`. Match its bundled TypeScript baseline to the framework, configuration, and editor, and use `-b` where all referenced projects need checking. The `--no-script` flag prevents a package's `check` script from shadowing the checker.
 
-Compare coverage, diagnostics, and failure exits with supported official TypeScript before switching; retain the existing checker until compatibility is established and keep framework checks such as `astro check`. Bun check emits neither declarations nor incremental build info. **[tsrs](https://github.com/oxc-project/tsrs)** remains an alternative local accelerator when its [compatibility](https://github.com/oxc-project/tsrs/blob/main/docs/COMPATIBILITY.md) and measured benefit justify it; retain accepted project-wide and framework checks when adding experimental feedback. Avoid redundant default accelerators and bound checker resources. The [checking guidance](../skills/modern-typescript-web-stack/references/tooling.md#typescript-checking-and-faster-feedback) covers adoption and command scope.
+Compare coverage, diagnostics, and failure exits with supported official TypeScript before switching; retain the existing checker until compatibility is established and keep framework checks such as `astro check`. Bun check emits neither declarations nor incremental build info. **[tsrs](https://github.com/oxc-project/tsrs)** remains an alternative local accelerator when its [compatibility](https://github.com/oxc-project/tsrs/blob/main/docs/COMPATIBILITY.md) and measured benefit justify it; retain accepted project-wide and framework checks when adding experimental feedback. Avoid redundant default accelerators and bound checker resources. The [gotchas reference](../skills/modern-typescript-web-stack/references/gotchas.md#tooling--supply-chain) summarizes checker scope.
 
 ### Website quality checks
 
@@ -407,7 +409,7 @@ Track server time to first byte, cache hit rate, query latency, bundle size by r
 | Language | TypeScript, strict mode | Rust/Go service for a measured native hot path |
 | Runtime | Cloudflare Workers or Bun, selected by deployment shape | Node.js only for a verified dependency/host requirement Bun cannot satisfy |
 | Build | Vite | Rsbuild where its ecosystem or build graph is a better fit |
-| Type checking | Bun check after compatibility validation, plus required framework checks | Supported official TypeScript; `oxlint --type-aware --type-check` or `tsrs` for justified local feedback |
+| Type checking | `oxlint --type-aware --type-check` plus required framework checks | Compatible Bun check, tsrs or supported TypeScript for uncovered cases |
 | Lint and format | Ultracite presets + Oxlint/Oxfmt | Ultracite + Biome; suitable existing configuration; supplementary ESLint for uncovered rules |
 | Workspace | Bun workspaces + Turborepo | pnpm workspaces; a single application may need neither |
 | API | TanStack Start server functions (web-only) or oRPC (multi-client/OpenAPI) | OpenAPI for external clients; Hono as an independent HTTP edge/API framework; Convex-generated functions in its profile |

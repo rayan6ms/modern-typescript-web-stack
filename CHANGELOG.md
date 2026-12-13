@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-13
+
+- Name just the profile or kickoff. Agents now consult Modern Web Guidance, Impeccable and UI SDK for matching tasks. Evaluating components leaves dependencies unchanged.
+- Prefer React + Vite for compatible new SPAs. Choose managed services, a dedicated API and SSR independently. Use Oxlint with type diagnostics where coverage is verified.
+- Preserve visual references and check actual product journeys, installed PWAs, focus across input devices and real-time recovery.
+- Keep kickoff handoffs compact. Offline policy copies are optional. Existing project files stay in place.
+- Refresh companion pins, report revision differences and install missing companions locally by default. Use `--global` for machine-wide installs. The shorter picker retains previous agent IDs via `--agent`.
+
 ## 0.1.19 — 2026-11-25
 
 - Align Ultracite's default engine to Oxlint + Oxfmt (with `oxlint --type-aware`), retaining Biome as the single-binary alternative.

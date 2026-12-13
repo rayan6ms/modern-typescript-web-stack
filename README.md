@@ -10,10 +10,12 @@ A good fit for SaaS products, dashboards, marketplaces, AI applications, and int
 
 ## The stack
 
+Start with Astro or plain HTML for content and React + Vite for a compatible interactive SPA. Add [Supabase](https://supabase.com/docs) for managed authentication, private storage and Postgres when its policies fit, or Bun/Hono for custom server logic. For real-time work keep the server authoritative and test reconnects. Choose TanStack Start when routes benefit from request-time HTML.
+
 | Layer | Recommendation |
 | --- | --- |
-| Framework | [React](https://react.dev/) + [TanStack Start](https://tanstack.com/start/latest/docs/framework/react/overview) |
-| UI | [shadcn/ui](https://ui.shadcn.com/) (Base UI / Radix) + [Tailwind CSS](https://tailwindcss.com/) |
+| Framework | [React](https://react.dev/) + Vite for SPAs, [TanStack Start](https://tanstack.com/start/latest/docs/framework/react/overview) for SSR |
+| UI | Native controls, [UI SDK](https://ui-sdk.dev/) for custom behaviors or [shadcn/ui](https://ui.shadcn.com/) (Base UI / Radix) + [Tailwind CSS](https://tailwindcss.com/) |
 | Server state | [TanStack Query](https://tanstack.com/query/latest) |
 | API & validation | TanStack Start server functions or [oRPC](https://orpc.dev/), with [Zod](https://zod.dev/) |
 | Database | [PostgreSQL](https://www.postgresql.org/) + [Drizzle](https://orm.drizzle.team/) |
@@ -26,9 +28,9 @@ Also includes dedicated profiles for **Astro** (content sites), **Convex** (reac
 
 ## How the skills work
 
-- **Project kickoff (`modern-typescript-web-stack-kickoff`):** Interviews you on requirements, scaffolds only what you need, verifies the build, and writes a durable decision record (`docs/stack-decisions.md`) plus a local policy snapshot (`docs/stack/`).
-- **Modular ongoing guidance (`modern-typescript-web-stack`):** Uses a compact core `AGENTS.md` that routes to task-specific references (database, frontend, browser platform, hosting, quality) instead of loading the entire catalog into context.
-- **On-demand companion skills:** Routes design (`impeccable`, `frontend-design`), browser platform (`modern-web-guidance`), component (`shadcn`, `ui-sdk`), and security (`security-audit`) tasks through `modern-stack skill`—installed only when needed.
+- **Project kickoff (`modern-typescript-web-stack-kickoff`):** Set up and verify the smallest viable foundation. Keep project rules in `AGENTS.md` and decisions in `docs/decisions.md`.
+- **Compact ongoing guidance (`modern-typescript-web-stack`):** Uses a concise `AGENTS.md` enforcing visual/product fidelity first, paired with four focused reference cards (gotchas, data/services, frontend/quality, companion skills).
+- **Companions:** Ask your agent to “Use modern-typescript-web-stack to redesign this interface.” The profile directs it to Modern Web Guidance for browser behavior, Impeccable for design and the UI SDK skill for component evaluation. Missing companions install project-locally by default. Package selection remains separate.
 - **Offline-capable CLI:** Bundles both skills, guards local customizations on updates, supports global or `--local` installs, and removes cleanly.
 
 ## Use with your agent
@@ -36,7 +38,7 @@ Also includes dedicated profiles for **Astro** (content sites), **Convex** (reac
 With [Bun](https://bun.com/docs/installation) and [Git](https://git-scm.com/downloads), run:
 
 ```sh
-bun x --bun github:rayan6ms/modern-typescript-web-stack#v0.1.19
+bun x --bun github:rayan6ms/modern-typescript-web-stack#v0.2.0
 ```
 
 <details>
@@ -45,24 +47,24 @@ bun x --bun github:rayan6ms/modern-typescript-web-stack#v0.1.19
 With curl and either Bun or Node.js 22+ (Linux/macOS):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/rayan6ms/modern-typescript-web-stack/v0.1.19/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/rayan6ms/modern-typescript-web-stack/v0.2.0/install.sh | sh
 ```
 
 With Node.js 22+ and Git:
 
 ```sh
-npx --yes github:rayan6ms/modern-typescript-web-stack#v0.1.19
+npx --yes github:rayan6ms/modern-typescript-web-stack#v0.2.0
 ```
 
 With pnpm, Node.js 22+ and Git:
 
 ```sh
-pnpm dlx github:rayan6ms/modern-typescript-web-stack#v0.1.19
+pnpm dlx github:rayan6ms/modern-typescript-web-stack#v0.2.0
 ```
 
 </details>
 
-Setup installs the CLI and both skills globally. Works with **Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Windsurf, Gemini CLI, Antigravity**, and 70+ other agents (pass `--agent <id>` to skip the picker, or run `modern-stack init --local` for project-local skills).
+Setup installs the CLI and both skills globally. Works with **Antigravity, Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Windsurf**, plus Amp, Cline, Kilo Code, Roo Code, Zed, and Universal `.agents/skills` (pass `--agent <id>` to skip the picker, or run `modern-stack init --local` for project-local skills).
 
 Then open your website directory in your agent and ask:
 
